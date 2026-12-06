@@ -19,3 +19,4 @@
 # IDE (workspace.xml is already ignored by .idea/.gitignore)
 .idea/shelf/
 .idea/workspace.xml
+.idea/
