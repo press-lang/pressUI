@@ -3,6 +3,8 @@ name = "pressui"
 version = "0.1.0"
 edition = "2021"
 description = "pressUI plugin: declarative egui-wgpu crystal-glass UI for press"
+repository = "https://github.com/press-lang/pressUI"
+homepage = "https://github.com/press-lang/pressUI"
 
 [lib]
 name = "pressui"
