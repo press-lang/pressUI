@@ -1,0 +1,21 @@
+# Rust build output
+/target/
+
+# Built plugin binary (rebuild with: cargo build --release && cp target/release/pressui-plugin bin/pressui-plugin)
+/bin/
+
+# Local tooling
+.freebuff/
+
+# Env / secrets
+.env
+.env.*
+
+# Backup files
+**/*.rs.bk
+*.orig
+*.pdb
+
+# IDE (workspace.xml is already ignored by .idea/.gitignore)
+.idea/shelf/
+.idea/workspace.xml

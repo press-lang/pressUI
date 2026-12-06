@@ -1,0 +1,26 @@
+{
+  "manifest_version": 1,
+  "protocol": 1,
+  "tag": "pressUI",
+  "version": "0.1.0",
+  "executable": "bin/pressui-plugin",
+  "functions": [
+    { "name": "window", "timeout": "default" },
+    { "name": "background", "timeout": "default" },
+    { "name": "theme", "timeout": "default" },
+    { "name": "panel", "timeout": "default" },
+    { "name": "label", "timeout": "default" },
+    { "name": "heading", "timeout": "default" },
+    { "name": "number", "timeout": "default" },
+    { "name": "button", "timeout": "default" },
+    { "name": "text_input", "timeout": "default" },
+    { "name": "slider", "timeout": "default" },
+    { "name": "checkbox", "timeout": "default" },
+    { "name": "progress", "timeout": "default" },
+    { "name": "separator", "timeout": "default" },
+    { "name": "store", "timeout": "default" },
+    { "name": "load", "timeout": "default" },
+    { "name": "quit", "timeout": "default" },
+    { "name": "run", "timeout": "none" }
+  ]
+}
