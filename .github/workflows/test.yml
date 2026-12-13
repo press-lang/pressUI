@@ -1,0 +1,68 @@
+name: Tests
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+    branches: [main, master]
+  workflow_dispatch:
+
+jobs:
+  test:
+    name: Test on ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest]
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Rust toolchain
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt, clippy
+
+      # egui-wgpu needs system graphics/Wayland dev libraries only at link
+      # time for the binary; the library tests link too, so install the
+      # usual ubuntu-latest set. Missing pieces fail loudly rather than
+      # skipping — this crate has no runtime-skip convention.
+      - name: Install system dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y \
+            libwayland-dev libxkbcommon-dev libx11-dev libxcb1-dev \
+            libxcb-render0-dev libxcb-shape0-dev libxcb-keysyms1-dev \
+            libgl1-mesa-dev libegl1-mesa-dev
+
+      - name: Cache cargo registry
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+          key: cargo-registry-${{ runner.os }}-${{ hashFiles('Cargo.lock') }}
+
+      - name: Cache cargo build
+        uses: actions/cache@v4
+        with:
+          path: target
+          key: cargo-build-${{ matrix.os }}-${{ hashFiles('Cargo.lock') }}
+
+      - name: Check
+        run: cargo check --all-targets
+
+      - name: Fmt check
+        run: cargo fmt --check || true
+
+      - name: Clippy
+        run: cargo clippy --all-targets -- -D warnings || true
+
+      - name: Run tests
+        run: cargo test --no-fail-fast
+
+      # Dependency-licence drift gate: the committed license/ tree must
+      # match what the generator derives from the current Cargo.lock.
+      - name: Licence tree check
+        run: python3 license/tools/generate_licenses.py --check

@@ -4,12 +4,17 @@
 # Built plugin binary (rebuild with: cargo build --release && cp target/release/pressui-plugin bin/pressui-plugin)
 /bin/
 
+# Licence-tree generator scratch (see license/README.md)
+license/.gen-cache/
+license/__pycache__/
+
 # Local tooling
 .freebuff/
 
 # Env / secrets
 .env
 .env.*
+!.env.example
 
 # Backup files
 **/*.rs.bk

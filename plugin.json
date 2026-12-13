@@ -21,6 +21,8 @@
     { "name": "store", "timeout": "default" },
     { "name": "load", "timeout": "default" },
     { "name": "quit", "timeout": "default" },
+    { "name": "acp_update", "timeout": "default" },
+    { "name": "acp_tool", "timeout": "default" },
     { "name": "run", "timeout": "none" }
   ]
 }
