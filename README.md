@@ -81,8 +81,7 @@ never installs plugins itself. [`plugin.json`](plugin.json) declares
 - [press](https://github.com/press-lang/press) — compiler + `rho` (host)
 - [press-rs-lib](https://github.com/press-lang/press-rs-lib) — `press-plugin`
   SDK implementing protocol v1 (this plugin's dependency, via path)
-- [press-test](https://github.com/press-lang/press-test) — end-to-end suite;
-  `pressui-demo/` exercises every `@pressUI` call
+
 
 > Status note: a second `pressui` crate also exists inside the press repo
 > (`press/pressui/`, a built-in staticlib). Which is canonical per
